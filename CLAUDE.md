@@ -7,6 +7,7 @@ Web app de um arquivo só (`index.html`, sem build) que une **Eu Nunca** e **Ver
 - Listas "inset grouped" (cards arredondados 18px, separadores finos), ícones em quadrados com gradiente, controles segmentados com thumb deslizante, bottom sheets com grabber, toasts em pílula de vidro (blur).
 - Tema claro/escuro automático (`prefers-color-scheme`) via variáveis CSS. Cor de destaque única: rosa iOS (`--accent`). Nada de cores soltas fora dos tokens, exceto as de tipo/nível (Eu nunca = índigo, Verdade = azul, Consequência = vermelho; Suave = verde, Picante = laranja, +18 = rosa).
 - Sem emojis na interface (só em conteúdo de usuário); ícones são SVG de traço.
+- Ícone do app (iPhone): `apple-touch-icon.png` (180px), `icon-192.png`, `icon-512.png` + `manifest.webmanifest`. Logo "embra" branco + "za" vermelho sobre preto com desfoques vermelhos.
 
 ## Interação e animação
 - Roleta (SVG) para sortear jogador e tipo de rodada; flash cards 3D com flip para perguntas/desafios.
