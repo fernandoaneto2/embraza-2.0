@@ -18,3 +18,7 @@ Web app de um arquivo só (`index.html`, sem build) que une **Eu Nunca** e **Ver
 - Compromissado(a) só recebe contato/flerte com o(a) próprio(a) parceiro(a); se não estiver jogando, essas cartas não aparecem.
 - Pular = beber. Mínimo de 2 jogadores. Tela de confirmação de 18+ a cada abertura.
 - Prefixos no baralho: `c|` contato físico · `f|` flerte/sensual falado · `a|` qualquer jogador · sem prefixo = solo.
+
+## Tela de configuração e baralho
+- Setup: carrossel de cartões de gradiente para o jogo, painel "heat" com abas para a intensidade (Suave, Picante, +18, Escalada, Personalizado) e opções que expandem com animação. Escalada: escolher onde começa (Suave/Picante) e o ritmo (4/8/12 rodadas). Personalizado: marcar quais níveis entram (mínimo 1).
+- Baralho: manter pelo menos 40 cartas por nível e por tipo (120+ por tipo), sem textos duplicados. Cartas não se repetem dentro de um nível até esgotar o pool.

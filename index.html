@@ -30,7 +30,7 @@ input{font:inherit;color:inherit}
 @media(min-width:600px){body{background:#0b0b0d}#app{margin-top:2vh;height:96dvh;border-radius:44px;box-shadow:0 30px 100px rgba(0,0,0,.5);border:1px solid var(--sep)}}
 
 /* screens */
-.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);-webkit-overflow-scrolling:touch;padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .screen.noscroll{overflow:hidden;padding-bottom:0;display:flex;flex-direction:column}
 .bar{position:sticky;top:0;z-index:5;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;justify-content:space-between;
   background:var(--glass);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-bottom:.5px solid transparent;transition:border-color .25s}
@@ -65,7 +65,7 @@ h1.large{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.8px;pad
 
 /* buttons */
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;padding:16px 20px calc(16px + env(safe-area-inset-bottom));
-  background:linear-gradient(to top,var(--bg) 62%,transparent);z-index:6;display:flex;flex-direction:column;gap:10px}
+  background:linear-gradient(to top,var(--bg) 80%,transparent);z-index:6;display:flex;flex-direction:column;gap:10px}
 .screen.noscroll .dock{position:relative;left:auto;transform:none}
 .btn{height:56px;border-radius:18px;background:var(--accent);color:#fff;font-weight:600;font-size:17px;letter-spacing:-.2px;width:100%;transition:transform .25s var(--spring),opacity .2s,filter .2s;box-shadow:0 8px 24px -8px var(--accent)}
 .btn:active{transform:scale(.96)}
@@ -176,6 +176,64 @@ h1.large{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.8px;pad
 .who .av{width:48px;height:48px;font-size:20px}
 .who b{font-size:24px;font-weight:800;letter-spacing:-.6px}
 .empty{text-align:center;padding:40px 24px;color:var(--label2);font-size:15px;line-height:1.5}
+/* setup moderno */
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.mc{position:relative;flex:none;width:min(70vw,252px);height:218px;border-radius:28px;padding:18px;color:#fff;text-align:left;background:var(--g);overflow:hidden;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:space-between;
+  transform:scale(.93);opacity:.62;filter:saturate(.7);transition:transform .55s var(--spring),opacity .4s,filter .4s,box-shadow .55s}
+.mc.on{transform:none;opacity:1;filter:none;box-shadow:0 22px 44px -16px var(--c)}
+.mc:active{transform:scale(.9)}
+.mc .bg{position:absolute;right:-26px;bottom:-30px;width:170px;height:170px;opacity:.16;transform:rotate(-14deg)}
+.mc .bg svg{width:100%;height:100%}
+.mc .gl{width:50px;height:50px;border-radius:17px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.mc .gl svg{width:26px;height:26px}
+.mc h3{font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1.1}
+.mc p{font-size:14px;opacity:.85;margin-top:5px;line-height:1.3}
+.mc .ck{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transform:scale(0);transition:transform .5s var(--spring)}
+.mc.on .ck{transform:scale(1)}
+.mc .ck svg{width:16px;height:16px}
+.heat{position:relative;margin:0 16px;border-radius:30px;overflow:hidden;color:#fff;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 44px -18px rgba(0,0,0,.5)}
+.heat .ly{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.heat .ly.on{opacity:1}
+.heat::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0,rgba(255,255,255,.3),transparent 55%);pointer-events:none}
+.hbody{position:relative;z-index:1;padding:22px 22px 8px}
+.flames{display:flex;gap:6px;height:30px}
+.flames i{width:26px;height:26px;opacity:.28;transform:scale(.8);transition:all .55s var(--spring)}
+.flames i svg{width:100%;height:100%}
+.flames i.on{opacity:1;transform:scale(1.1) translateY(-2px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.flames.wave i.on{animation:wave 1.6s ease-in-out infinite}
+.flames.wave i:nth-child(2){animation-delay:.2s!important}.flames.wave i:nth-child(3){animation-delay:.4s!important}
+@keyframes wave{50%{transform:scale(1.25) translateY(-5px)}}
+.hbody h2{font-size:38px;font-weight:800;letter-spacing:-1.4px;margin-top:10px;line-height:1}
+.hbody p{font-size:15px;opacity:.9;margin-top:8px;line-height:1.35;max-width:300px}
+.hbody h2,.hbody p{animation:rise .5s var(--spring)}
+.tabs{position:relative;z-index:1;display:flex;gap:8px;overflow-x:auto;padding:14px 16px 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:600;font-size:15px;color:#fff;border:1px solid rgba(255,255,255,.22);transition:all .45s var(--spring)}
+.tab.on{background:#fff;color:#111;transform:scale(1.06);box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
+.tab:active{transform:scale(.94)}
+.opts{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--spring);margin:0 16px}
+.opts.open{grid-template-rows:1fr}
+.opts>div{overflow:hidden;min-height:0}
+.optin{background:var(--card);border-radius:22px;margin-top:12px;animation:rise .5s var(--spring)}
+.optin .field label{display:flex;justify-content:space-between}
+.trail{padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.trail .st{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;transition:opacity .4s}
+.trail .st.off{opacity:.25}
+.trail .st i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.trail .st span{margin-left:auto;font-weight:500;color:var(--label2);font-size:14px}
+.trail .ln{height:16px;margin-left:5px;border-left:2px dashed var(--sep)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 6px}
+.tg button{position:relative;border-radius:18px;padding:16px 8px 14px;background:var(--fill);display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:15px;transition:all .45s var(--spring);color:var(--label2)}
+.tg button .fl{display:flex;gap:2px;height:18px;color:var(--c)}.tg button .fl svg{width:16px;height:16px}
+.tg button.on{background:var(--c);color:#fff;transform:scale(1.04);box-shadow:0 12px 24px -10px var(--c)}
+.tg button.on .fl{color:#fff}
+.tg button:active{transform:scale(.93)}
+.tg button.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tgn{padding:2px 16px 16px;font-size:13px;color:var(--label2)}
+.summary{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;color:var(--label2);font-weight:500}
+.summary b{color:var(--label);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -218,7 +276,8 @@ const LEVELS={
   suave:{n:'Suave',d:'Leve, para quebrar o gelo',ic:IC.leaf,c:'linear-gradient(135deg,#6EE7A0,#30D158)',cc:'#30D158',k:0},
   picante:{n:'Picante',d:'Flerte, beijos e ousadia',ic:IC.flame,c:'linear-gradient(135deg,#FFC44D,#FF9F0A)',cc:'#FF9F0A',k:1},
   adulto:{n:'+18',d:'Sexual e sem filtro',ic:IC.flame,c:'linear-gradient(135deg,#FF6A88,#FF2D55)',cc:'#FF375F',k:2},
-  escalada:{n:'Escalada',d:'Começa suave e esquenta a cada 8 rodadas',ic:IC.up,c:'linear-gradient(135deg,#FF9F0A,#FF2D55 60%,#BF5AF2)',cc:'#FF2D55',k:-1}
+  escalada:{n:'Escalada',d:'Começa suave e esquenta a cada 8 rodadas',ic:IC.up,c:'linear-gradient(135deg,#FF9F0A,#FF2D55 60%,#BF5AF2)',cc:'#FF2D55',k:-1},
+  custom:{n:'Personalizado',d:'Escolha quais níveis entram',ic:IC.up,c:'',cc:'#BF5AF2',k:-2}
 };
 const LCOL=['#30D158','#FF9F0A','#FF375F'], LNAME=['Suave','Picante','+18'];
 const TYPES={
@@ -292,11 +351,76 @@ dare:[
 'c|Deixe {A} escolher: mão, pescoço ou ombro. Beije o que ele(a) mandar.','f|Diga em voz alta o que mais te atrai em {A}.','c|Venda os olhos e deixe {A} te beijar onde quiser (ombro ou pescoço).','f|Confesse a {A} o que passou pela sua cabeça na primeira vez que o(a) viu.'])
 ]};
 
+
+/* baralho ampliado: mais cartas por nível para não repetir */
+const DECK2={
+never:[
+...mk(0,[
+'comi escondido(a) para não ter que dividir.','esqueci o aniversário de alguém importante.','fingi que entendi uma piada.','perdi o celular e entrei em pânico.',
+'falei mal de alguém e a pessoa estava ouvindo.','me perdi em uma cidade que eu conhecia.','dormi durante uma reunião ou aula online.','cumprimentei um desconhecido achando que o conhecia.',
+'curti sem querer uma foto antiga de alguém.','virei a noite em uma série e fui trabalhar sem dormir.','inventei uma desculpa para sair de um compromisso.','furei fila.',
+'cantei alto no carro e fui flagrado(a) no sinal.','fingi falar ao telefone para evitar alguém.','li a mensagem de alguém por cima do ombro.','bati em uma porta de vidro na frente de todo mundo.',
+'chorei de rir em um momento sério.','ri da queda de alguém.','comecei uma dieta que durou menos de um dia.','me inscrevi na academia e nunca fui.']),
+...mk(1,[
+'beijei alguém por puro impulso em uma festa.','dei um beijo de despedida que virou algo mais.','fui dispensado(a) por mensagem.','dispensei alguém por mensagem.',
+'fui a uma balada só para encontrar alguém.','dancei colado(a) com um(a) desconhecido(a).','mandei indireta pelas redes sociais para alguém.','tive um crush em um(a) colega de trabalho.',
+'beijei em um banheiro.','dei um fora e me arrependi depois.','fiquei com alguém só por carência.','inventei que tinha namorado(a) para me livrar de alguém.',
+'tive um relacionamento escondido.','voltei com um(a) ex mais de uma vez.','conheci alguém e fiquei no mesmo dia.','passei a noite trocando mensagens e dormi sem me despedir.',
+'me declarei para alguém que não sentia o mesmo.','fui pego(a) olhando alguém com cobiça.','só tive coragem de chamar alguém para sair depois de beber.','me senti atraído(a) por alguém que já era comprometido(a).']),
+...mk(2,[
+'fiz sexo no banheiro de um bar ou balada.','fiz sexo na praia.','fiz sexo em uma festa na casa de outras pessoas.','mandei um áudio sensual.',
+'fiz sexo com alguém do trabalho.','fiz sexo com amigo(a) de um(a) ex.','tive uma relação aberta.','fiz sexo ao ar livre.',
+'dei ou recebi uma massagem que passou do limite.','usei lingerie ou roupa íntima para provocar alguém.','fiquei excitado(a) em uma situação totalmente inapropriada.','fui a um motel.',
+'transei mais de três vezes na mesma noite.','brinquei com gelo, chantilly ou comida na cama.','tive um(a) amigo(a) com benefícios.','fiz sexo com alguém que conheci na internet.',
+'vi alguém nu(a) sem querer e nunca esqueci.','brinquei de dominação ou obediência.','dormi com alguém e fui embora antes de ele(a) acordar.','transei de manhã e depois dormi de novo.'])
+],
+truth:[
+...mk(0,[
+'Qual foi a coisa mais embaraçosa que já aconteceu com você em público?','Quem desta roda tem o estilo mais parecido com o seu?','Qual foi o pior presente que você já recebeu e fingiu gostar?','Se pudesse apagar uma memória, qual seria?',
+'Qual é o seu maior talento inútil?','Com qual personagem de filme ou série você mais se identifica?','Quando foi a última vez que você chorou e por quê?','Qual apelido você mais odiava na infância?',
+'O que você faria se ganhasse 1 milhão hoje?','Qual é a sua maior mania estranha?','a|Qual característica de {A} você gostaria de ter?','a|Se {A} fosse um animal, qual seria e por quê?',
+'Qual foi a maior mentira que você já contou aos seus pais?','Qual lugar do mundo você mais quer conhecer?','Qual é o seu maior arrependimento?','Qual foi a melhor viagem da sua vida?',
+'O que as pessoas costumam entender errado sobre você?','Qual é a sua pior mania quando está bêbado(a)?','Quem desta roda você acha que é o(a) mais ciumento(a)?','Qual foi o último segredo que você contou a alguém?']),
+...mk(1,[
+'Qual é a sua maior red flag em um relacionamento?','Qual foi a maior traição que você já sofreu, em amizade ou amor?','Você já ficou com alguém por pena?','Quanto tempo você espera para mandar mensagem depois de um date?',
+'Como foi o seu primeiro beijo?','O que te faz perder o interesse em alguém na hora?','Você prefere beijo no pescoço ou na boca?','Quem desta roda você acha que beija melhor?',
+'Você já stalkeou um(a) ex? O que descobriu?','Qual foi a maior mentira que você contou para conquistar alguém?','Qual foi o seu date mais romântico?','Qual foi o seu date mais desastroso? Conte em detalhes.',
+'f|O que você acha que {A} faria melhor do que ninguém em um date?','f|Se você e {A} ficassem presos em um elevador por uma hora, o que aconteceria?','f|O que é mais atraente em {A}: o olhar, o sorriso ou a voz?','Você prefere conquistar ou ser conquistado(a)?',
+'Você já dormiu na casa de alguém sem planejar? Conta.','Qual foi a cantada que realmente funcionou com você?','Que mensagem você mais gostaria de receber agora?','O que você nunca perdoaria em um relacionamento?']),
+...mk(2,[
+'Qual é a sua parte do corpo favorita em outra pessoa?','Como foi a sua primeira vez?','Você prefere sexo de manhã, de tarde ou de noite?','Qual lugar da casa você já usou para transar?',
+'Qual é o fetiche que você já realizou e mais gostou?','Você já sonhou com sexo com alguém desta roda?','Quantas vezes por semana você gostaria de transar?','O que você mais gosta de ouvir na cama?',
+'Qual foi a coisa mais ousada que você já pediu a um(a) parceiro(a)?','Você já mandou nude? Se arrependeu?','Você prefere preliminares longas ou ir direto ao ponto?','Qual toque mais te arrepia?',
+'f|Qual seria a primeira coisa que você faria com {A} se ficassem a sós?','f|Que fantasia você realizaria com {A}, se fosse permitido?','f|Como você imagina {A} na cama?','Qual foi o lugar mais arriscado onde você quase foi pego(a)?',
+'Você já ficou com duas pessoas na mesma semana? Conta.','Qual é o seu maior segredo íntimo que ninguém aqui sabe?','Você prefere luz acesa ou apagada?','Qual foi a coisa mais ousada que você já fez só para provocar alguém?'])
+],
+dare:[
+...mk(0,[
+'Faça 15 agachamentos.','Fale só em rimas nas próximas 2 rodadas.','Faça a sua melhor imitação de um(a) famoso(a).','Cante o refrão da primeira música que vier à cabeça.',
+'Faça uma dancinha de TikTok.','Equilibre um copo vazio na cabeça por 15 segundos.','Fique em um pé só até a sua próxima vez.','a|Troque de lugar com {A} pelo resto da rodada.',
+'a|Deixe {A} escolher um apelido para você pelo resto do jogo.','a|Encare {A} sem piscar. Quem rir primeiro, bebe.','Diga o nome de 10 frutas em 10 segundos.','Conte uma história inventada em 30 segundos usando 3 palavras que a roda escolher.',
+'Faça uma careta e fique assim até alguém rir.','Dê um gole e conte um segredo bobo.','Mostre o último print que você tirou.','Faça uma propaganda de um objeto da sala como se fosse vendedor(a).',
+'Mande um emoji aleatório para o 5º contato da sua lista.','Fale como se tivesse 5 anos até a sua próxima vez.','Mostre o último meme que você salvou.','Ligue para alguém e diga apenas "você é demais" antes de desligar.']),
+...mk(1,[
+'c|Faça cócegas em {A} por 10 segundos.','c|Abrace {A} por trás por 15 segundos.','c|Faça carinho no cabelo de {A} por 20 segundos.','c|Dê um beijo na testa de {A}.',
+'c|Dance colado(a) com {A} por 30 segundos.','f|Escreva uma cantada no celular e entregue para {A} ler.','f|Conte a {A} qual é a sua melhor lembrança com ele(a).','f|Diga três coisas que você acha atraentes em {A}.',
+'Mande um áudio para o último contato dizendo que sonhou com ele(a).','c|Deixe {A} escolher uma peça sua para ficar com ele(a) até o fim do jogo.','Leia em voz alta a sua última pesquisa no Instagram.','c|Dê um beijo demorado na mão de {A}, olhando nos olhos.',
+'c|Cante uma música no ouvido de {A}.','f|Imite como {A} flertaria com alguém.','f|Descreva {A} como se fosse um perfil de aplicativo de namoro.','c|Fique 30 segundos com a cabeça no colo de {A}.',
+'Faça um beicinho sedutor e tire uma selfie.','c|Deixe {A} amarrar as suas mãos com um lenço por uma rodada.','c|Dê um beijo no ombro de {A}.','f|Faça um convite de date para {A} em voz alta.']),
+...mk(2,[
+'c|Dê um beijo longo em {A}, com direito a olhar profundo.','c|Morda de leve o pescoço de {A}.','c|Beije {A} em três lugares à escolha dele(a), fora das zonas íntimas.','c|Deslize um cubo de gelo pelas costas de {A}.',
+'c|Faça uma massagem nos pés de {A} por 1 minuto.','f|Conte a {A}, em voz baixa, o que você faria em uma noite perfeita a dois.','f|Diga a {A} qual parte do corpo dele(a) você beijaria primeiro.','f|Descreva em detalhes um beijo apaixonado com {A}.',
+'c|Beije a nuca de {A} por 20 segundos.','c|Dê uma lambidinha na orelha de {A}.','c|Fique de olhos vendados enquanto {A} escolhe onde te beijar: mão, pescoço ou ombro.','c|Sente no colo de {A} e sussurre uma confissão.',
+'c|Abra devagar o zíper do casaco ou os botões da camisa de {A}.','c|Troque um beijo longo com {A} enquanto a roda conta até 15.','Grave um áudio sussurrando algo sedutor e deixe a roda ouvir.','c|Passe o dedo lentamente pelo braço de {A} até a mão e entrelace.',
+'f|Peça um beijo a {A} da forma mais sedutora que conseguir.','Tire duas peças de roupa à sua escolha.','c|Dance colado(a) com {A} em um ritmo bem lento por 30 segundos.','c|Deixe {A} escolher uma parte do seu corpo (mão, pescoço ou ombro) para beijar.'])
+]};
+for(const t in DECK2)DECK[t].push(...DECK2[t]);
+
 /* ============ estado ============ */
-let S={players:[],mode:'mixed',level:'escalada',round:0,cur:null,used:{},last:null,lvl:0};
+let S={players:[],mode:'mixed',level:'escalada',start:0,every:8,custom:[1,1,1],rl:0,round:0,cur:null,used:{},last:null,lvl:0};
 const KEY='embraza.v2';
-function save(){try{localStorage.setItem(KEY,JSON.stringify({p:S.players,m:S.mode,l:S.level}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.players=d.p||[];S.mode=d.m||S.mode;S.level=d.l||S.level}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({p:S.players,m:S.mode,l:S.level,s:S.start,e:S.every,c:S.custom}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.players=d.p||[];S.mode=d.m||S.mode;S.level=d.l||S.level;S.start=d.s??0;S.every=d.e||8;S.custom=d.c||[1,1,1]}}catch(e){}}
 load();
 const pById=id=>S.players.find(p=>p.id===id);
 const initial=n=>(n.trim()[0]||'?').toUpperCase();
@@ -311,7 +435,10 @@ function targets(p,tag){
   return others.filter(o=>likes(p,o)&&likes(o,p)&&free(p,o)&&free(o,p));
 }
 const inflect=(t,g)=>g==='M'?t.replace(/ele\(a\)/g,'ele').replace(/dele\(a\)/g,'dele').replace(/\bo\(a\)/g,'o'):g==='F'?t.replace(/ele\(a\)/g,'ela').replace(/dele\(a\)/g,'dela').replace(/\bo\(a\)/g,'a'):t;
-const curLevel=()=>{const L=LEVELS[S.level];return L.k>=0?L.k:Math.min(2,Math.floor((S.round-1)/8))};
+const curLevel=()=>{
+  if(S.level==='escalada')return Math.min(2,S.start+Math.floor((S.round-1)/S.every));
+  if(S.level==='custom')return S.rl;
+  return LEVELS[S.level].k};
 function pickCard(type,p){
   const lvl=curLevel(),pool=DECK[type].filter(c=>c.l===lvl);
   const key=type+lvl,used=S.used[key]||(S.used[key]=new Set());
@@ -474,25 +601,78 @@ function editPlayer(p,done){
 }
 
 SCREENS.setup=el=>{
-  const row=(key,o,sel,grp)=>`<button class="row ${sel?'on':''}" data-${grp}="${key}"><div class="ico" style="background:${o.c}">${o.ic}</div>
-    <div class="grow"><div class="t">${o.n}</div><div class="d">${o.d}</div></div><span class="check">${IC.check}</span></button>`;
+  const GR={suave:'linear-gradient(145deg,#34D399,#0E9F9B)',picante:'linear-gradient(145deg,#FFB547,#FF6A00)',adulto:'linear-gradient(145deg,#FF5E7E,#D6003E)',
+    escalada:'linear-gradient(145deg,#FF9F0A,#FF2D55 55%,#8E2DE2)',custom:'linear-gradient(145deg,#5E5CE6,#BF5AF2 60%,#FF2D55)'};
+  const KEYS=Object.keys(GR);
+  const DESC={suave:'Leve e divertido. Ideal para começar e quebrar o gelo.',picante:'Flerte, beijos e ousadia. A temperatura sobe.',adulto:'Sexual e sem filtro. Só para quem topa tudo.',
+    escalada:'Esquenta aos poucos. Você escolhe onde começa e a velocidade.',custom:'Misture do seu jeito. As cartas são sorteadas entre os níveis marcados.'};
+  const flame=IC.flame;
   el.innerHTML=`${bar(backBtn('Jogadores'),'Configurar')}
-  <h1 class="large">Como vai ser?</h1>
-  <p class="sub">Escolha o jogo e a intensidade. Você pode mudar a qualquer momento.</p>
+  <h1 class="large">Monte a sua noite</h1>
+  <p class="sub">Escolha o jogo e quão quente vai ser.</p>
   <div class="group-t">Jogo</div>
-  <div class="list" id="gm">${Object.entries(MODES).map(([k,o])=>row(k,o,S.mode===k,'mode')).join('')}</div>
+  <div class="car" id="car">${Object.entries(MODES).map(([k,o])=>`<button class="mc" data-mode="${k}" style="--g:${o.c};--c:${o.cc}"><span class="bg">${o.ic}</span>
+    <span class="ck">${IC.check}</span><div class="gl">${o.ic}</div><div><h3>${o.n}</h3><p>${o.d}</p></div></button>`).join('')}</div>
   <div class="group-t">Intensidade</div>
-  <div class="list" id="gl">${Object.entries(LEVELS).map(([k,o])=>row(k,o,S.level===k,'level')).join('')}</div>
-  <p class="group-f">Quem pular uma pergunta ou desafio, bebe. Beba com moderação e respeite os limites de cada um.</p>
-  <div class="dock"><button class="btn" data-act="go">Começar</button></div>`;
+  <div class="heat"><div class="lys">${KEYS.map(k=>`<div class="ly" data-ly="${k}" style="background:${GR[k]}"></div>`).join('')}</div>
+    <div class="hbody"><div class="flames" id="fl"></div><h2 id="hn"></h2><p id="hd"></p></div>
+    <div class="tabs" id="tabs">${KEYS.map(k=>`<button class="tab" data-level="${k}">${LEVELS[k].n}</button>`).join('')}</div></div>
+  <div class="opts" id="opts"><div><div class="optin" id="oin"></div></div></div>
+  <p class="group-f" style="padding-top:14px">Quem pular uma pergunta ou desafio, bebe. Beba com moderação e respeite os limites de cada um.</p>
+  <div class="dock"><div class="summary" id="sm"></div><button class="btn" data-act="go">Começar</button></div>`;
   bindBar(el);
+  const lit=()=>S.level==='escalada'?[1,1,1]:S.level==='custom'?S.custom:[0,1,2].map(i=>i<=LEVELS[S.level].k?1:0);
+  function optsHTML(){
+    if(S.level==='escalada'){
+      const rows=[];for(let lv=S.start;lv<3;lv++){const f=(lv-S.start)*S.every+1,t=(lv-S.start+1)*S.every;
+        rows.push(`<div class="st" style="--c:${LCOL[lv]}"><i></i>${LNAME[lv]}<span>${lv<2?`rodadas ${f}–${t}`:`a partir da ${f}ª`}</span></div>`)}
+      return`<div class="field"><label>Começar em</label>${seg('start',[['0','Suave'],['1','Picante']],String(S.start))}</div>
+      <div class="field"><label>Esquentar a cada</label>${seg('every',[['4','4 rodadas'],['8','8 rodadas'],['12','12 rodadas']],String(S.every))}</div>
+      <div class="field" style="padding-bottom:6px"><label>Sua trilha</label></div><div class="trail">${rows.join('<div class="ln"></div>')}</div>`;
+    }
+    if(S.level==='custom')return`<div class="tg">${[0,1,2].map(i=>`<button data-tg="${i}" class="${S.custom[i]?'on':''}" style="--c:${LCOL[i]}"><span class="fl">${flame.repeat(i+1)}</span>${LNAME[i]}</button>`).join('')}</div>
+      <p class="tgn">Marque pelo menos um nível.</p>`;
+    return'';
+  }
+  function paint(first){
+    $$('[data-mode]',el).forEach(c=>c.classList.toggle('on',c.dataset.mode===S.mode));
+    $$('[data-level]',el).forEach(c=>c.classList.toggle('on',c.dataset.level===S.level));
+    $$('.ly',el).forEach(l=>l.classList.toggle('on',l.dataset.ly===S.level));
+    const L=LEVELS[S.level];
+    if(!first||!$('#hn',el).textContent){$('#hn',el).textContent=L.n;$('#hd',el).textContent=DESC[S.level]}
+    const fl=$('#fl',el),a=lit();fl.className='flames'+(S.level==='escalada'?' wave':'');
+    fl.innerHTML=a.map(v=>`<i class="${v?'on':''}">${flame}</i>`).join('');
+    const html=optsHTML(),op=$('#opts',el);
+    if(html){$('#oin',el).innerHTML=html;op.classList.add('open')}else op.classList.remove('open');
+    const lv=S.level==='escalada'?`Escalada · ${LNAME[S.start]} → +18`:S.level==='custom'?S.custom.map((v,i)=>v?LNAME[i]:'').filter(Boolean).join(' + '):L.n;
+    $('#sm',el).innerHTML=`<b>${MODES[S.mode].n}</b> · ${lv}`;
+  }
+  paint(true);
+  setTimeout(()=>{['.mc.on','.tab.on'].forEach(q=>{const x=$(q,el);x&&x.parentElement.scrollTo({left:x.offsetLeft-(x.parentElement.clientWidth-x.offsetWidth)/2})})},50);
+  const retitle=()=>{const h=$('#hn',el),d=$('#hd',el);h.textContent=LEVELS[S.level].n;d.textContent=DESC[S.level];
+    [h,d].forEach(x=>{x.style.animation='none';void x.offsetWidth;x.style.animation=''})};
   el.onclick=e=>{
-    const m=e.target.closest('[data-mode]'),l=e.target.closest('[data-level]'),a=e.target.closest('[data-act]')?.dataset.act;
-    if(m){S.mode=m.dataset.mode;$$('[data-mode]',el).forEach(r=>r.classList.toggle('on',r===m));save();vib(8)}
-    if(l){S.level=l.dataset.level;$$('[data-level]',el).forEach(r=>r.classList.toggle('on',r===l));save();vib(8)}
+    const m=e.target.closest('[data-mode]'),l=e.target.closest('[data-level]'),tg=e.target.closest('[data-tg]'),a=e.target.closest('[data-act]')?.dataset.act;
+    if(m){S.mode=m.dataset.mode;vib(8);save();paint();m.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+    if(l){S.level=l.dataset.level;vib(8);save();paint();retitle();l.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+    if(tg){const i=+tg.dataset.tg;
+      if(S.custom[i]&&S.custom.filter(Boolean).length===1){tg.classList.remove('shake');void tg.offsetWidth;tg.classList.add('shake');vib([20,30,20]);toast('Escolha pelo menos um nível');return}
+      S.custom[i]=S.custom[i]?0:1;vib(8);save();paint()}
     if(a==='back')show('players','back');
     if(a==='go')show('play','fwd');
   };
+  el.addEventListener('click',e=>{const sg=e.target.closest('.seg');if(!sg)return;const b=e.target.closest('button');if(!b)return;
+    const k=sg.dataset.seg;S[k]=+b.dataset.v;save();vib(8);
+    // atualiza só o resumo e a trilha, mantendo o thumb animado
+    const rows=[];for(let lv=S.start;lv<3;lv++){const f=(lv-S.start)*S.every+1,t=(lv-S.start+1)*S.every;
+      rows.push(`<div class="st" style="--c:${LCOL[lv]}"><i></i>${LNAME[lv]}<span>${lv<2?`rodadas ${f}–${t}`:`a partir da ${f}ª`}</span></div>`)}
+    $('.trail',el).innerHTML=rows.join('<div class="ln"></div>');
+    $('#sm',el).innerHTML=`<b>${MODES[S.mode].n}</b> · Escalada · ${LNAME[S.start]} → +18`;
+  });
+  $('#oin',el).addEventListener('click',e=>{
+    const sg=e.target.closest('.seg');if(!sg)return;const btns=$$('button',sg),b=e.target.closest('button');if(!b)return;
+    btns.forEach((x,i)=>{x.classList.toggle('on',x===b);if(x===b)sg.style.setProperty('--i',i)});
+  });
 };
 
 /* ============ roleta ============ */
@@ -540,8 +720,8 @@ SCREENS.play=el=>{
     $('b',lv).textContent=LNAME[L];lv.style.setProperty('--c',LCOL[L]);
     ttl.textContent='Rodada '+S.round;
     const pg=$('#pg',el);
-    if(S.level==='escalada'){pg.style.visibility='visible';$('i',pg).style.width=L===2?'100%':(((S.round-1)%8)+1)/8*100+'%'}
-    if(S.lvl>=0&&L>S.lvl){toast(L===1?'Esquentou: nível Picante':'Sem filtro: nível +18');vib([20,40,20])}
+    if(S.level==='escalada'){pg.style.visibility='visible';$('i',pg).style.width=L===2?'100%':(((S.round-1)%S.every)+1)/S.every*100+'%'}
+    if(S.lvl>=0&&L>S.lvl&&S.level==='escalada'){toast(L===1?'Esquentou: nível Picante':'Sem filtro: nível +18');vib([20,40,20])}
     S.lvl=L;
   }
   function pickPlayer(){
@@ -609,7 +789,9 @@ SCREENS.play=el=>{
   }
   async function nextRound(){
     if(busy)return;busy=true;const my=++token;
-    S.round++;header();
+    S.round++;
+    if(S.level==='custom')S.rl=rnd([0,1,2].filter(i=>S.custom[i]));
+    header();
     let type;
     if(S.mode==='never')type='never';
     else if(S.mode==='tod'){if(!(await pickWho())||my!==token)return;type=await choose()}
