@@ -22,4 +22,4 @@ Web app de um arquivo só (`index.html`, sem build) que une **Eu Nunca** e **Ver
 
 ## Tela de configuração e baralho
 - Setup: carrossel de cartões de gradiente para o jogo, painel "heat" com abas para a intensidade (Suave, Picante, +18, Escalada, Personalizado) e opções que expandem com animação. Escalada: escolher onde começa (Suave/Picante) e o ritmo (4/8/12 rodadas). Personalizado: marcar quais níveis entram (mínimo 1).
-- Baralho: manter pelo menos 40 cartas por nível e por tipo (120+ por tipo), sem textos duplicados. Cartas não se repetem dentro de um nível até esgotar o pool.
+- Baralho: Eu Nunca tem 200+ cartas por nível (Suave, Picante, +18); Verdade e Consequência têm 40+ por nível. Sem textos duplicados. Cartas não se repetem dentro de um nível até esgotar o pool. Novas cartas entram em blocos (`DECK`, `DECK2`, `NEVER3`) mesclados no mesmo `DECK`.
